@@ -1,0 +1,72 @@
+# Homepaginator — local development stack.
+# Default: Postgres only; run the API (`cargo run`) and frontend (`npm run dev`) on the host.
+# `--profile app` builds and runs everything in containers.
+# Secrets come from .env (never committed). Production overrides: docker-compose.prod.yml.
+
+name: homepaginator
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD:?set in .env}
+      POSTGRES_DB: homepaginator
+      HP_OWNER_PASSWORD: ${HP_OWNER_PASSWORD:?set in .env}
+      HP_APP_PASSWORD: ${HP_APP_PASSWORD:?set in .env}
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-55432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Creates roles only (no tables). Schema is owned by backend/migrations.
+      - ./infrastructure/docker/postgres-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d homepaginator"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    profiles: ["app"]
+    build: { context: ., dockerfile: infrastructure/docker/backend.Dockerfile }
+    command: ["homepaginator-api", "migrate"]
+    environment:
+      DATABASE_URL: postgres://homepaginator_owner:${HP_OWNER_PASSWORD}@postgres:5432/homepaginator
+    depends_on:
+      postgres: { condition: service_healthy }
+    restart: "no"
+
+  api:
+    profiles: ["app"]
+    build: { context: ., dockerfile: infrastructure/docker/backend.Dockerfile }
+    env_file: [.env]
+    environment:
+      DATABASE_URL: postgres://homepaginator_app:${HP_APP_PASSWORD}@postgres:5432/homepaginator
+      BIND_ADDRESS: 0.0.0.0:8080
+      STORAGE_LOCAL_PATH: /data/assets
+      # Origin allowed to embed sandbox frames (the containerized frontend by default).
+      APP_ORIGIN: ${CONTAINER_APP_ORIGIN:-http://localhost:3000}
+    volumes:
+      - assets:/data/assets
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  frontend:
+    profiles: ["app"]
+    build: { context: ., dockerfile: infrastructure/docker/frontend.Dockerfile }
+    env_file: [.env]
+    environment:
+      API_INTERNAL_URL: http://api:8080
+      ORIGIN: http://localhost:3000
+      PUBLIC_APP_ORIGIN: http://localhost:3000
+      PORT: "3000"
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      api: { condition: service_started }
+
+volumes:
+  pgdata:
+  assets:

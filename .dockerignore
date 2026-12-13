@@ -1,0 +1,13 @@
+**/target
+**/node_modules
+**/.svelte-kit
+frontend/build
+frontend/test-results
+frontend/playwright-report
+**/.env
+**/.env.*
+!.env.example
+data
+backend/data
+.git
+.claude
