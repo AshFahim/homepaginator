@@ -1,0 +1,5 @@
+# Pinned to the toolchain available on the build hosts. SQLx 0.9 needs 1.94+, so the
+# project uses SQLx 0.8.x until the toolchain is upgraded.
+[toolchain]
+channel = "1.85"
+components = ["rustfmt", "clippy"]
