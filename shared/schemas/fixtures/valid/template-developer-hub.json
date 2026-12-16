@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "metadata": {
+    "name": "Developer Hub"
+  },
+  "theme": {
+    "mode": "dark",
+    "background": {
+      "type": "gradient",
+      "angle": 160,
+      "stops": [
+        {
+          "color": "#0d1117",
+          "at": 0
+        },
+        {
+          "color": "#161b2e",
+          "at": 100
+        }
+      ]
+    },
+    "accent": "#58a6ff",
+    "font_family": "jetbrains-mono",
+    "radius": 10
+  },
+  "layout": {
+    "type": "stack",
+    "max_width": 1100,
+    "gap": 24
+  },
+  "sections": [
+    {
+      "id": "w-search",
+      "type": "widget",
+      "component": {
+        "id": "search-1",
+        "type": "search",
+        "properties": {
+          "provider": "brave",
+          "placeholder": "Search the web",
+          "autofocus": true
+        }
+      }
+    },
+    {
+      "id": "g-code",
+      "type": "shortcut_group",
+      "title": "Code",
+      "layout": {
+        "type": "grid",
+        "columns": 4,
+        "gap": 14,
+        "responsive": {
+          "tablet": {
+            "columns": 3
+          },
+          "mobile": {
+            "columns": 2
+          }
+        }
+      },
+      "components": [
+        {
+          "id": "s-gh",
+          "type": "shortcut",
+          "properties": {
+            "title": "GitHub",
+            "url": "https://github.com/",
+            "icon": {
+              "kind": "lucide",
+              "name": "git-branch"
+            }
+          }
+        },
+        {
+          "id": "s-gl",
+          "type": "shortcut",
+          "properties": {
+            "title": "GitLab",
+            "url": "https://gitlab.com/",
+            "icon": {
+              "kind": "lucide",
+              "name": "git-merge"
+            }
+          }
+        },
+        {
+          "id": "s-crates",
+          "type": "shortcut",
+          "properties": {
+            "title": "crates.io",
+            "url": "https://crates.io/",
+            "icon": {
+              "kind": "lucide",
+              "name": "package"
+            }
+          }
+        },
+        {
+          "id": "s-npm",
+          "type": "shortcut",
+          "properties": {
+            "title": "npm",
+            "url": "https://www.npmjs.com/",
+            "icon": {
+              "kind": "lucide",
+              "name": "box"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "g-docs",
+      "type": "shortcut_group",
+      "title": "Docs",
+      "layout": {
+        "type": "grid",
+        "columns": 4,
+        "gap": 14,
+        "responsive": {
+          "tablet": {
+            "columns": 3
+          },
+          "mobile": {
+            "columns": 2
+          }
+        }
+      },
+      "components": [
+        {
+          "id": "s-rust",
+          "type": "shortcut",
+          "properties": {
+            "title": "Rust docs",
+            "url": "https://doc.rust-lang.org/std/",
+            "icon": {
+              "kind": "lucide",
+              "name": "book-open"
+            }
+          }
+        },
+        {
+          "id": "s-mdn",
+          "type": "shortcut",
+          "properties": {
+            "title": "MDN",
+            "url": "https://developer.mozilla.org/",
+            "icon": {
+              "kind": "lucide",
+              "name": "globe"
+            }
+          }
+        },
+        {
+          "id": "s-svelte",
+          "type": "shortcut",
+          "properties": {
+            "title": "Svelte",
+            "url": "https://svelte.dev/docs",
+            "icon": {
+              "kind": "lucide",
+              "name": "code"
+            }
+          }
+        },
+        {
+          "id": "s-pg",
+          "type": "shortcut",
+          "properties": {
+            "title": "PostgreSQL",
+            "url": "https://www.postgresql.org/docs/",
+            "icon": {
+              "kind": "lucide",
+              "name": "database"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "c-notes",
+      "type": "content",
+      "title": "Today",
+      "layout": {
+        "type": "grid",
+        "columns": 2,
+        "gap": 16
+      },
+      "components": [
+        {
+          "id": "clock-1",
+          "type": "clock",
+          "properties": {
+            "format": "24h",
+            "show_seconds": false,
+            "align": "center",
+            "typography": {
+              "size": 40,
+              "weight": 600
+            }
+          }
+        },
+        {
+          "id": "text-1",
+          "type": "text",
+          "properties": {
+            "blocks": [
+              {
+                "kind": "heading",
+                "level": 3,
+                "text": "Focus"
+              },
+              {
+                "kind": "paragraph",
+                "text": "Ship one small thing."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

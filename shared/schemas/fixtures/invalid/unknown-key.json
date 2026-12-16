@@ -1,0 +1,1 @@
+{ "schema_version": 1, "metadata": { "name": "X" }, "theme": { "mode": "dark", "background": { "type": "solid", "value": "#000000" }, "accent": "#ffffff", "font_family": "inter", "radius": 8 }, "layout": { "type": "stack", "max_width": 960, "gap": 16 }, "sections": [], "script": "alert(1)" }

@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "metadata": {
+    "name": "Minimal Focus"
+  },
+  "theme": {
+    "mode": "light",
+    "background": {
+      "type": "solid",
+      "value": "#f7f7f5"
+    },
+    "accent": "#2f6fed",
+    "font_family": "inter",
+    "radius": 12,
+    "text_color": "#1c1d21"
+  },
+  "layout": {
+    "type": "stack",
+    "max_width": 880,
+    "gap": 28
+  },
+  "sections": [
+    {
+      "id": "w-clock",
+      "type": "widget",
+      "component": {
+        "id": "clock-1",
+        "type": "clock",
+        "properties": {
+          "format": "24h",
+          "show_seconds": false,
+          "align": "center",
+          "typography": {
+            "size": 72,
+            "weight": 600
+          }
+        }
+      }
+    },
+    {
+      "id": "w-date",
+      "type": "widget",
+      "component": {
+        "id": "date-1",
+        "type": "date",
+        "properties": {
+          "format": "full",
+          "align": "center"
+        }
+      }
+    },
+    {
+      "id": "w-search",
+      "type": "widget",
+      "component": {
+        "id": "search-1",
+        "type": "search",
+        "properties": {
+          "provider": "duckduckgo",
+          "placeholder": "Search the web",
+          "autofocus": true
+        }
+      }
+    },
+    {
+      "id": "g-fav",
+      "type": "shortcut_group",
+      "title": "Favourites",
+      "layout": {
+        "type": "grid",
+        "columns": 4,
+        "gap": 14,
+        "responsive": {
+          "tablet": {
+            "columns": 3
+          },
+          "mobile": {
+            "columns": 2
+          }
+        }
+      },
+      "components": [
+        {
+          "id": "s-mail",
+          "type": "shortcut",
+          "properties": {
+            "title": "Mail",
+            "url": "https://mail.google.com/",
+            "icon": {
+              "kind": "lucide",
+              "name": "mail"
+            }
+          }
+        },
+        {
+          "id": "s-cal",
+          "type": "shortcut",
+          "properties": {
+            "title": "Calendar",
+            "url": "https://calendar.google.com/",
+            "icon": {
+              "kind": "lucide",
+              "name": "calendar"
+            }
+          }
+        },
+        {
+          "id": "s-news",
+          "type": "shortcut",
+          "properties": {
+            "title": "News",
+            "url": "https://news.ycombinator.com/",
+            "icon": {
+              "kind": "lucide",
+              "name": "newspaper"
+            }
+          }
+        },
+        {
+          "id": "s-music",
+          "type": "shortcut",
+          "properties": {
+            "title": "Music",
+            "url": "https://open.spotify.com/",
+            "icon": {
+              "kind": "lucide",
+              "name": "music"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

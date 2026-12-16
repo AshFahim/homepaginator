@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "metadata": {
+    "name": "Productivity Dashboard"
+  },
+  "theme": {
+    "mode": "dark",
+    "background": {
+      "type": "gradient",
+      "angle": 135,
+      "stops": [
+        {
+          "color": "#141824",
+          "at": 0
+        },
+        {
+          "color": "#1f2a44",
+          "at": 100
+        }
+      ]
+    },
+    "accent": "#7c9cff",
+    "font_family": "inter",
+    "radius": 16
+  },
+  "layout": {
+    "type": "grid",
+    "max_width": 1200,
+    "gap": 24
+  },
+  "sections": [
+    {
+      "id": "c-top",
+      "type": "content",
+      "layout": {
+        "type": "grid",
+        "columns": 3,
+        "gap": 16,
+        "responsive": {
+          "mobile": {
+            "columns": 1
+          }
+        }
+      },
+      "components": [
+        {
+          "id": "clock-1",
+          "type": "clock",
+          "properties": {
+            "format": "24h",
+            "show_seconds": false,
+            "align": "center",
+            "typography": {
+              "size": 48,
+              "weight": 600
+            }
+          }
+        },
+        {
+          "id": "date-1",
+          "type": "date",
+          "properties": {
+            "format": "full",
+            "align": "center"
+          }
+        },
+        {
+          "id": "weather-1",
+          "type": "weather",
+          "properties": {
+            "location": {
+              "name": "London",
+              "latitude": 51.51,
+              "longitude": -0.13
+            },
+            "units": "metric",
+            "show_forecast": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "w-search",
+      "type": "widget",
+      "component": {
+        "id": "search-1",
+        "type": "search",
+        "properties": {
+          "provider": "google",
+          "placeholder": "Search the web",
+          "autofocus": true
+        }
+      }
+    },
+    {
+      "id": "g-work",
+      "type": "shortcut_group",
+      "title": "Work",
+      "layout": {
+        "type": "grid",
+        "columns": 4,
+        "gap": 14,
+        "responsive": {
+          "tablet": {
+            "columns": 3
+          },
+          "mobile": {
+            "columns": 2
+          }
+        }
+      },
+      "components": [
+        {
+          "id": "s-mail",
+          "type": "shortcut",
+          "properties": {
+            "title": "Mail",
+            "url": "https://outlook.office.com/",
+            "icon": {
+              "kind": "lucide",
+              "name": "inbox"
+            }
+          }
+        },
+        {
+          "id": "s-docs",
+          "type": "shortcut",
+          "properties": {
+            "title": "Docs",
+            "url": "https://docs.google.com/",
+            "icon": {
+              "kind": "lucide",
+              "name": "file-text"
+            }
+          }
+        },
+        {
+          "id": "s-meet",
+          "type": "shortcut",
+          "properties": {
+            "title": "Meet",
+            "url": "https://meet.google.com/",
+            "icon": {
+              "kind": "lucide",
+              "name": "video"
+            }
+          }
+        },
+        {
+          "id": "s-tasks",
+          "type": "shortcut",
+          "properties": {
+            "title": "Tasks",
+            "url": "https://todoist.com/",
+            "icon": {
+              "kind": "lucide",
+              "name": "list-todo"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "g-plan",
+      "type": "shortcut_group",
+      "title": "Planning",
+      "layout": {
+        "type": "grid",
+        "columns": 3,
+        "gap": 14,
+        "responsive": {
+          "tablet": {
+            "columns": 3
+          },
+          "mobile": {
+            "columns": 2
+          }
+        }
+      },
+      "components": [
+        {
+          "id": "s-cal",
+          "type": "shortcut",
+          "properties": {
+            "title": "Calendar",
+            "url": "https://calendar.google.com/",
+            "icon": {
+              "kind": "lucide",
+              "name": "calendar-days"
+            }
+          }
+        },
+        {
+          "id": "s-notion",
+          "type": "shortcut",
+          "properties": {
+            "title": "Notion",
+            "url": "https://www.notion.so/",
+            "icon": {
+              "kind": "lucide",
+              "name": "notebook-pen"
+            }
+          }
+        },
+        {
+          "id": "s-board",
+          "type": "shortcut",
+          "properties": {
+            "title": "Board",
+            "url": "https://trello.com/",
+            "icon": {
+              "kind": "lucide",
+              "name": "kanban"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

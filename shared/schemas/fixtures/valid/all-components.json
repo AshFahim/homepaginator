@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "metadata": { "name": "Everything", "description": "Every component type" },
+  "theme": {
+    "mode": "system",
+    "background": { "type": "gradient", "angle": 135, "stops": [{ "color": "#101218", "at": 0 }, { "color": "#1b2140", "at": 100 }] },
+    "accent": "#7c9cff", "text_color": "#e8eaf0", "font_family": "space-grotesk", "radius": 16
+  },
+  "layout": { "type": "grid", "max_width": 1280, "gap": 24 },
+  "sections": [
+    { "id": "w-search", "type": "widget", "title": "Search",
+      "component": { "id": "search-1", "type": "search", "properties": { "provider": "brave", "placeholder": "Search", "autofocus": true } } },
+    { "id": "group-1", "type": "shortcut_group", "title": "Links",
+      "layout": { "type": "horizontal", "columns": 6, "gap": 12, "responsive": { "tablet": { "columns": 4 }, "mobile": { "columns": 2, "gap": 8 } } },
+      "style": { "padding": 16, "background": "#ffffff10", "radius": 12, "border": true },
+      "visibility": { "desktop": true, "tablet": true, "mobile": false },
+      "components": [
+        { "id": "s-1", "type": "shortcut", "properties": { "title": "Mail", "url": "https://mail.example.com/inbox", "icon": { "kind": "lucide", "name": "mail" },
+          "description": "Inbox", "open_in_new_tab": true, "background": "#223344", "icon_color": "#ffcc00" },
+          "layout": { "col_span": 2 } }
+      ] },
+    { "id": "content-1", "type": "content", "title": "Dashboard",
+      "layout": { "type": "grid", "columns": 3, "gap": 16 },
+      "components": [
+        { "id": "clock-a", "type": "clock", "properties": { "format": "12h", "show_seconds": true, "timezone": "America/New_York", "typography": { "size": 48, "weight": 600, "font_family": "jetbrains-mono", "color": "#ffffff" }, "align": "center" } },
+        { "id": "date-a", "type": "date", "properties": { "format": "full", "locale": "en-GB", "timezone": "Europe/London", "align": "start" } },
+        { "id": "weather-a", "type": "weather", "properties": { "location": { "name": "Berlin", "latitude": 52.52, "longitude": 13.405 }, "units": "metric", "show_forecast": true } },
+        { "id": "text-a", "type": "text", "properties": { "blocks": [{ "kind": "heading", "level": 2, "text": "Hello" }, { "kind": "paragraph", "text": "Welcome back." }], "align": "center" }, "layout": { "col_span": 3 } },
+        { "id": "divider-a", "type": "divider", "properties": { "style": "dashed", "thickness": 2 } },
+        { "id": "spacer-a", "type": "spacer", "properties": { "height": 24 } },
+        { "id": "bookmarks-a", "type": "bookmark_collection", "properties": { "title": "Reading", "layout": "list",
+          "items": [ { "id": "bm-1", "type": "shortcut", "properties": { "title": "Rust Book", "url": "https://doc.rust-lang.org/book/" } } ] } },
+        { "id": "html-a", "type": "custom_html", "properties": { "title": "Note", "html": "<p class=\"note\">Hi</p>", "css": ".note { color: red }", "height": 120 } },
+        { "id": "shortcut-in-content", "type": "shortcut", "properties": { "title": "Docs", "url": "https://docs.rs/" } }
+      ] }
+  ]
+}

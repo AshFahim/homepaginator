@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "metadata": {
+    "name": "Personal Start"
+  },
+  "theme": {
+    "mode": "system",
+    "background": {
+      "type": "solid",
+      "value": "#101218"
+    },
+    "accent": "#3ecf8e",
+    "font_family": "inter",
+    "radius": 14
+  },
+  "layout": {
+    "type": "stack",
+    "max_width": 960,
+    "gap": 24
+  },
+  "sections": [
+    {
+      "id": "w-search",
+      "type": "widget",
+      "component": {
+        "id": "search-1",
+        "type": "search",
+        "properties": {
+          "provider": "duckduckgo",
+          "placeholder": "Search the web",
+          "autofocus": true
+        }
+      }
+    },
+    {
+      "id": "g-social",
+      "type": "shortcut_group",
+      "title": "Social",
+      "layout": {
+        "type": "grid",
+        "columns": 4,
+        "gap": 14,
+        "responsive": {
+          "tablet": {
+            "columns": 3
+          },
+          "mobile": {
+            "columns": 2
+          }
+        }
+      },
+      "components": [
+        {
+          "id": "s-msg",
+          "type": "shortcut",
+          "properties": {
+            "title": "Messages",
+            "url": "https://web.whatsapp.com/",
+            "icon": {
+              "kind": "lucide",
+              "name": "message-circle"
+            }
+          }
+        },
+        {
+          "id": "s-li",
+          "type": "shortcut",
+          "properties": {
+            "title": "LinkedIn",
+            "url": "https://www.linkedin.com/",
+            "icon": {
+              "kind": "lucide",
+              "name": "briefcase"
+            }
+          }
+        },
+        {
+          "id": "s-reddit",
+          "type": "shortcut",
+          "properties": {
+            "title": "Reddit",
+            "url": "https://www.reddit.com/",
+            "icon": {
+              "kind": "lucide",
+              "name": "users"
+            }
+          }
+        },
+        {
+          "id": "s-mail",
+          "type": "shortcut",
+          "properties": {
+            "title": "Mail",
+            "url": "https://mail.proton.me/",
+            "icon": {
+              "kind": "lucide",
+              "name": "mail"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "g-fun",
+      "type": "shortcut_group",
+      "title": "Entertainment",
+      "layout": {
+        "type": "grid",
+        "columns": 4,
+        "gap": 14,
+        "responsive": {
+          "tablet": {
+            "columns": 3
+          },
+          "mobile": {
+            "columns": 2
+          }
+        }
+      },
+      "components": [
+        {
+          "id": "s-yt",
+          "type": "shortcut",
+          "properties": {
+            "title": "YouTube",
+            "url": "https://www.youtube.com/",
+            "icon": {
+              "kind": "lucide",
+              "name": "play"
+            }
+          }
+        },
+        {
+          "id": "s-tw",
+          "type": "shortcut",
+          "properties": {
+            "title": "Twitch",
+            "url": "https://www.twitch.tv/",
+            "icon": {
+              "kind": "lucide",
+              "name": "tv"
+            }
+          }
+        },
+        {
+          "id": "s-films",
+          "type": "shortcut",
+          "properties": {
+            "title": "Films",
+            "url": "https://letterboxd.com/",
+            "icon": {
+              "kind": "lucide",
+              "name": "film"
+            }
+          }
+        },
+        {
+          "id": "s-pod",
+          "type": "shortcut",
+          "properties": {
+            "title": "Podcasts",
+            "url": "https://podcasts.apple.com/",
+            "icon": {
+              "kind": "lucide",
+              "name": "podcast"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

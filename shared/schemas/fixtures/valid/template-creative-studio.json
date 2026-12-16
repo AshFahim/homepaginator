@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "metadata": {
+    "name": "Creative Studio"
+  },
+  "theme": {
+    "mode": "dark",
+    "background": {
+      "type": "gradient",
+      "angle": 120,
+      "stops": [
+        {
+          "color": "#2a1636",
+          "at": 0
+        },
+        {
+          "color": "#4a1f2f",
+          "at": 100
+        }
+      ]
+    },
+    "accent": "#ff9f6b",
+    "font_family": "space-grotesk",
+    "radius": 20
+  },
+  "layout": {
+    "type": "stack",
+    "max_width": 1000,
+    "gap": 28
+  },
+  "sections": [
+    {
+      "id": "w-clock",
+      "type": "widget",
+      "component": {
+        "id": "clock-1",
+        "type": "clock",
+        "properties": {
+          "format": "24h",
+          "show_seconds": false,
+          "align": "center",
+          "typography": {
+            "size": 80,
+            "weight": 600
+          }
+        }
+      }
+    },
+    {
+      "id": "g-design",
+      "type": "shortcut_group",
+      "title": "Design",
+      "layout": {
+        "type": "grid",
+        "columns": 4,
+        "gap": 14,
+        "responsive": {
+          "tablet": {
+            "columns": 3
+          },
+          "mobile": {
+            "columns": 2
+          }
+        }
+      },
+      "components": [
+        {
+          "id": "s-figma",
+          "type": "shortcut",
+          "properties": {
+            "title": "Figma",
+            "url": "https://www.figma.com/",
+            "icon": {
+              "kind": "lucide",
+              "name": "pen-tool"
+            }
+          }
+        },
+        {
+          "id": "s-dribbble",
+          "type": "shortcut",
+          "properties": {
+            "title": "Dribbble",
+            "url": "https://dribbble.com/",
+            "icon": {
+              "kind": "lucide",
+              "name": "palette"
+            }
+          }
+        },
+        {
+          "id": "s-unsplash",
+          "type": "shortcut",
+          "properties": {
+            "title": "Unsplash",
+            "url": "https://unsplash.com/",
+            "icon": {
+              "kind": "lucide",
+              "name": "camera"
+            }
+          }
+        },
+        {
+          "id": "s-coolors",
+          "type": "shortcut",
+          "properties": {
+            "title": "Palettes",
+            "url": "https://coolors.co/",
+            "icon": {
+              "kind": "lucide",
+              "name": "palette"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "w-quote",
+      "type": "widget",
+      "component": {
+        "id": "text-1",
+        "type": "text",
+        "properties": {
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": "Make something today."
+            }
+          ],
+          "align": "center",
+          "typography": {
+            "size": 20
+          }
+        }
+      }
+    }
+  ]
+}

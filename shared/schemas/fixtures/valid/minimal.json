@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "metadata": { "name": "Minimal" },
+  "theme": { "mode": "light", "background": { "type": "solid", "value": "#ffffff" }, "accent": "#3355ff", "font_family": "system", "radius": 8 },
+  "layout": { "type": "stack", "max_width": 960, "gap": 16 },
+  "sections": []
+}

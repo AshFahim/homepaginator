@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "metadata": { "name": "My Workspace", "description": "My personal homepage" },
+  "theme": { "mode": "dark", "background": { "type": "solid", "value": "#101218" }, "accent": "#7C9CFF", "font_family": "inter", "radius": 12 },
+  "layout": { "type": "grid", "max_width": 1200, "gap": 20 },
+  "sections": [
+    {
+      "id": "section-development",
+      "type": "shortcut_group",
+      "title": "Development",
+      "layout": { "type": "grid", "columns": 4, "gap": 16 },
+      "components": [
+        { "id": "shortcut-github", "type": "shortcut", "properties": { "title": "GitHub", "url": "https://github.com", "icon": { "kind": "lucide", "name": "git-branch" } } },
+        { "id": "shortcut-docs", "type": "shortcut", "properties": { "title": "Documentation", "url": "https://docs.rs", "icon": { "kind": "lucide", "name": "book-open" } } }
+      ]
+    },
+    { "id": "section-clock", "type": "widget", "component": { "id": "clock-1", "type": "clock", "properties": { "format": "24h" } } }
+  ]
+}
