@@ -1,0 +1,70 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT h.id AS homepage_id, h.name, h.description, h.visibility, h.published_configuration,\n                  h.published_version_id, h.published_at, u.username, u.display_name\n           FROM homepages h\n           JOIN users u ON u.id = h.user_id\n           WHERE h.slug = $1 AND h.status = 'published' AND h.visibility <> 'private'\n             AND h.deleted_at IS NULL AND u.deleted_at IS NULL",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "homepage_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "description",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "visibility",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "published_configuration",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 5,
+        "name": "published_version_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 6,
+        "name": "published_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 7,
+        "name": "username",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 8,
+        "name": "display_name",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "6908ca647b6c4d27f96c636b06c568b5bef4510ea9fe7de9c87aa24576cf1d06"
+}

@@ -1,0 +1,50 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO homepage_versions (id, homepage_id, version_number, configuration, schema_version, published_by)\n           VALUES ($1, $2,\n                   (SELECT COALESCE(MAX(version_number), 0) + 1 FROM homepage_versions WHERE homepage_id = $2),\n                   $3, $4, $5)\n           RETURNING id, homepage_id, version_number, schema_version, created_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "homepage_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "version_number",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 3,
+        "name": "schema_version",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 4,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Jsonb",
+        "Int4",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "1576c865f9283584003efc3e845a75abdd9610126d15c8454fbbb2c18a791e03"
+}

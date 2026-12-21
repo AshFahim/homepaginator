@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE homepages SET is_default = false WHERE user_id = $1 AND is_default AND deleted_at IS NULL",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d98d980bcb675848a486b3604db0586aee36b5c6c54f23bf703cd6b98f293403"
+}

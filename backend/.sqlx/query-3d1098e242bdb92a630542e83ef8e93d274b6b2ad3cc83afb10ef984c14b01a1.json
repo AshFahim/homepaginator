@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH d AS (DELETE FROM homepage_assets WHERE id = $1 RETURNING storage_key)\n           INSERT INTO asset_deletions (storage_key) SELECT storage_key FROM d ON CONFLICT DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "3d1098e242bdb92a630542e83ef8e93d274b6b2ad3cc83afb10ef984c14b01a1"
+}

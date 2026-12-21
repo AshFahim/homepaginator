@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO user_preferences (user_id, preference_key, preference_value) VALUES ($1, $2, $3)\n           ON CONFLICT ON CONSTRAINT uq_user_preferences_user_key DO UPDATE SET preference_value = EXCLUDED.preference_value",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "070d0dda6f23b241c0a66655ec156a8f2345c6d3330df5bc917606587a958ef0"
+}

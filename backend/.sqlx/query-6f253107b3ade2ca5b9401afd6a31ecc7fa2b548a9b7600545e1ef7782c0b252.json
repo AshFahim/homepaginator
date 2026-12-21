@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT draft_configuration, draft_revision FROM homepages WHERE id = $1 AND user_id = $2 AND deleted_at IS NULL",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "draft_configuration",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 1,
+        "name": "draft_revision",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "6f253107b3ade2ca5b9401afd6a31ecc7fa2b548a9b7600545e1ef7782c0b252"
+}

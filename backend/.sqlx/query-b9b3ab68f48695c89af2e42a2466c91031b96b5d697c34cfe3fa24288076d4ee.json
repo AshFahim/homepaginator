@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT v.configuration FROM homepage_versions v\n           JOIN homepages h ON h.id = v.homepage_id\n           JOIN users u ON u.id = h.user_id\n           WHERE v.id = $1 AND h.published_version_id = v.id AND h.status = 'published'\n             AND h.visibility <> 'private' AND h.deleted_at IS NULL AND u.deleted_at IS NULL",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "configuration",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "b9b3ab68f48695c89af2e42a2466c91031b96b5d697c34cfe3fa24288076d4ee"
+}

@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE homepages\n           SET draft_configuration = $2, schema_version = $3, draft_revision = draft_revision + 1\n           WHERE id = $1 RETURNING draft_revision",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "draft_revision",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Jsonb",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "edafeb3b7f3a96dfaa6ccaf9eda22dff0a578c675c6ac43dbf90078680339853"
+}
