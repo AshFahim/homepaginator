@@ -1,0 +1,118 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* The generated shadcn-svelte components use state attributes from a newer bits-ui release.
+   Map them onto the attributes bits-ui 2.x emits (data-state / data-orientation). */
+@custom-variant data-open (&:is([data-state='open'], [data-open]));
+@custom-variant data-closed (&:is([data-state='closed'], [data-closed]));
+@custom-variant data-checked (&:is([data-state='checked'], [data-checked]));
+@custom-variant data-unchecked (&:is([data-state='unchecked'], [data-unchecked]));
+@custom-variant data-active (&:is([data-state='active'], [data-active]));
+@custom-variant data-horizontal (&:is([data-orientation='horizontal'], [data-horizontal]));
+@custom-variant data-vertical (&:is([data-orientation='vertical'], [data-vertical]));
+
+/* Dashboard / editor design tokens (shadcn-style semantic tokens). Homepage themes use
+   separate, scoped --hp-* variables produced by #lib/themes/theme.ts. */
+:root {
+	--radius: 0.7rem;
+	--background: oklch(0.99 0.002 286);
+	--foreground: oklch(0.2 0.01 286);
+	--card: oklch(1 0 0);
+	--card-foreground: oklch(0.2 0.01 286);
+	--popover: oklch(1 0 0);
+	--popover-foreground: oklch(0.2 0.01 286);
+	--primary: oklch(0.52 0.19 268);
+	--primary-foreground: oklch(0.99 0 0);
+	--secondary: oklch(0.96 0.004 286);
+	--secondary-foreground: oklch(0.25 0.01 286);
+	--muted: oklch(0.965 0.004 286);
+	--muted-foreground: oklch(0.5 0.015 286);
+	--accent: oklch(0.955 0.01 270);
+	--accent-foreground: oklch(0.25 0.01 286);
+	--destructive: oklch(0.58 0.22 27);
+	--success: oklch(0.6 0.15 155);
+	--warning: oklch(0.75 0.15 75);
+	--border: oklch(0.915 0.005 286);
+	--input: oklch(0.9 0.006 286);
+	--ring: oklch(0.6 0.16 268);
+	--sidebar: oklch(0.975 0.003 286);
+}
+
+.dark {
+	--background: oklch(0.16 0.008 286);
+	--foreground: oklch(0.95 0.004 286);
+	--card: oklch(0.2 0.009 286);
+	--card-foreground: oklch(0.95 0.004 286);
+	--popover: oklch(0.21 0.01 286);
+	--popover-foreground: oklch(0.95 0.004 286);
+	--primary: oklch(0.7 0.14 268);
+	--primary-foreground: oklch(0.16 0.01 286);
+	--secondary: oklch(0.25 0.01 286);
+	--secondary-foreground: oklch(0.95 0.004 286);
+	--muted: oklch(0.24 0.01 286);
+	--muted-foreground: oklch(0.7 0.012 286);
+	--accent: oklch(0.27 0.02 270);
+	--accent-foreground: oklch(0.95 0.004 286);
+	--destructive: oklch(0.68 0.19 25);
+	--success: oklch(0.72 0.14 155);
+	--warning: oklch(0.8 0.14 80);
+	--border: oklch(1 0 0 / 9%);
+	--input: oklch(1 0 0 / 13%);
+	--ring: oklch(0.65 0.13 268);
+	--sidebar: oklch(0.18 0.008 286);
+}
+
+@theme inline {
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-success: var(--success);
+	--color-warning: var(--warning);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-sidebar: var(--sidebar);
+	--font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+	html {
+		color-scheme: light;
+	}
+	html.dark {
+		color-scheme: dark;
+	}
+	body {
+		@apply bg-background text-foreground antialiased;
+		font-feature-settings: 'cv11', 'ss01';
+	}
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		*::before,
+		*::after {
+			animation-duration: 0.01ms !important;
+			transition-duration: 0.01ms !important;
+		}
+	}
+}
