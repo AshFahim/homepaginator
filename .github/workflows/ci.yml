@@ -1,0 +1,111 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+env:
+  CARGO_TERM_COLOR: always
+  SQLX_OFFLINE: "true"
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: homepaginator
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      DATABASE_URL: postgres://homepaginator_owner:owner@localhost:5432/homepaginator
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.85
+        with: { components: "rustfmt, clippy" }
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: backend }
+      - name: Create database roles (infrastructure, not migrations)
+        run: |
+          PGPASSWORD=postgres psql -h localhost -U postgres -d homepaginator -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE ROLE homepaginator_owner LOGIN PASSWORD 'owner' CREATEDB;
+          CREATE ROLE homepaginator_app LOGIN PASSWORD 'app';
+          GRANT homepaginator_app TO homepaginator_owner;
+          ALTER DATABASE homepaginator OWNER TO homepaginator_owner;
+          ALTER SCHEMA public OWNER TO homepaginator_owner;
+          GRANT USAGE ON SCHEMA public TO homepaginator_app;
+          SQL
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets --all-features -- -D warnings
+      - name: Migrations (separate step, owner role)
+        run: cargo run --locked -- migrate
+      - name: Offline query data is current
+        run: cargo install sqlx-cli --version '~0.8' --no-default-features --features postgres,rustls --locked && cargo sqlx prepare --check -- --all-targets
+        env: { SQLX_OFFLINE: "false" }
+      - run: cargo test --locked --no-fail-fast
+      - run: cargo install cargo-audit --locked && cargo audit
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      API_INTERNAL_URL: http://127.0.0.1:8080
+      PUBLIC_APP_ORIGIN: http://localhost:5173
+      PUBLIC_SANDBOX_ORIGIN: http://127.0.0.1:8080
+      PUBLIC_ASSET_ORIGIN: http://127.0.0.1:8080
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci
+      - run: npm run check
+      - run: npm run lint
+      - run: npx vitest run --project server
+      - run: npm run build
+      - run: npm audit --omit=dev --audit-level=high
+
+  e2e:
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Environment
+        run: |
+          cp .env.example .env
+          sed -i 's/change-me-to-at-least-32-random-bytes/ci-only-secret-value-that-is-long-enough/; s/=change-me/=ci-password/g; s/:change-me@/:ci-password@/g; s/^AUTH_RATE_LIMIT_PER_MINUTE=.*/AUTH_RATE_LIMIT_PER_MINUTE=600/' .env
+      - name: Start stack (fresh database → migrate → API)
+        env: { CONTAINER_APP_ORIGIN: "http://localhost:5173" }
+        run: docker compose --profile app up -d --build postgres migrate api
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci && npx playwright install --with-deps chromium
+        working-directory: frontend
+      - run: npx playwright test
+        working-directory: frontend
+      - name: Public page budget (JS/CSS size, no editor code)
+        working-directory: frontend
+        run: |
+          set -euo pipefail
+          api=http://127.0.0.1:8080/api/v1
+          token=$(curl -fsS -X POST $api/auth/register -H 'content-type: application/json' \
+            -d '{"email":"budget@example.test","password":"budget page password","username":"budget-check","display_name":"Budget"}' | jq -r .token)
+          id=$(curl -fsS -X POST $api/homepages -H "authorization: Bearer $token" -H 'content-type: application/json' -d '{"name":"Budget"}' | jq -r .id)
+          curl -fsS -X PATCH $api/homepages/$id -H "authorization: Bearer $token" -H 'content-type: application/json' -d '{"visibility":"public"}' >/dev/null
+          curl -fsS -X POST $api/homepages/$id/publish -H "authorization: Bearer $token" >/dev/null
+          npm run build
+          set -a; . ../.env; set +a
+          PORT=4173 ORIGIN=http://localhost:4173 PUBLIC_APP_ORIGIN=http://localhost:4173 node build &
+          for i in $(seq 1 30); do curl -fsS -o /dev/null http://localhost:4173/u/budget-check && break; sleep 1; done
+          node scripts/check-public-bundle.mjs http://localhost:4173/u/budget-check
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: playwright-report, path: frontend/playwright-report }

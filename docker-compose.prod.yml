@@ -1,0 +1,80 @@
+# Production overrides: images by tag, Caddy in front, hardened containers.
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml --profile app up -d
+# Required env (from the host's .env, never committed): see .env.example and docs/deployment.md.
+
+x-hardening: &hardening
+  read_only: true
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: ["ALL"]
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: { max-size: "20m", max-file: "5" }
+
+services:
+  postgres:
+    ports: !reset []
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: { max-size: "20m", max-file: "5" }
+
+  migrate:
+    image: ${REGISTRY:-ghcr.io/homepaginator}/api:${IMAGE_TAG:?set IMAGE_TAG}
+    build: !reset null
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+
+  api:
+    <<: *hardening
+    image: ${REGISTRY:-ghcr.io/homepaginator}/api:${IMAGE_TAG:?set IMAGE_TAG}
+    build: !reset null
+    ports: !reset []
+    environment:
+      APP_ORIGIN: https://${APP_DOMAIN:?set APP_DOMAIN}
+      SANDBOX_ORIGIN: https://${SANDBOX_DOMAIN:?set SANDBOX_DOMAIN}
+      ASSET_ORIGIN: https://${ASSET_DOMAIN:?set ASSET_DOMAIN}
+      TRUSTED_PROXY_HEADER: x-forwarded-for
+      AUTH_RATE_LIMIT_PER_MINUTE: "20"
+    deploy:
+      resources:
+        limits: { cpus: "2", memory: 512M }
+
+  frontend:
+    <<: *hardening
+    image: ${REGISTRY:-ghcr.io/homepaginator}/web:${IMAGE_TAG:?set IMAGE_TAG}
+    build: !reset null
+    ports: !reset []
+    tmpfs: ["/tmp"]
+    environment:
+      ORIGIN: https://${APP_DOMAIN}
+      PUBLIC_APP_ORIGIN: https://${APP_DOMAIN}
+      PUBLIC_SANDBOX_ORIGIN: https://${SANDBOX_DOMAIN}
+      PUBLIC_ASSET_ORIGIN: https://${ASSET_DOMAIN}
+      ADDRESS_HEADER: x-forwarded-for
+      XFF_DEPTH: "1"
+      PROTOCOL_HEADER: x-forwarded-proto
+      HOST_HEADER: x-forwarded-host
+    deploy:
+      resources:
+        limits: { cpus: "2", memory: 512M }
+
+  caddy:
+    profiles: ["app"]
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN}
+      SANDBOX_DOMAIN: ${SANDBOX_DOMAIN}
+      ASSET_DOMAIN: ${ASSET_DOMAIN}
+    volumes:
+      - ./infrastructure/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [frontend, api]
+
+volumes:
+  caddy_data:
+  caddy_config:
