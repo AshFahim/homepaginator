@@ -4,6 +4,62 @@ Design a personal browser start page in a drag-and-drop editor, publish it to yo
 and set it as your browser's homepage. No coding needed, though advanced users can add
 sandboxed HTML/CSS blocks.
 
+![A customized Homepaginator start page](docs/screenshots/public-homepage.jpg)
+
+## Screenshots
+
+### Your published start page
+
+A customized homepage at `/u/{username}`: a live clock, today's weather and forecast, a
+search bar, and shortcut groups, all on a custom gradient theme. Set it as your browser's
+homepage and it's the first thing you see in every new tab.
+
+<p align="center">
+  <imh1{
+  border: 2px red solid;
+}
+
+.box{
+  width: 100vh;
+  line-height:50px;
+  background-color: green;
+  text-align: center;
+  opacity: 0%;
+  transition: 1s ease;
+}
+
+.change{
+  opacity: 100%;
+}g src="docs/screenshots/public-homepage-mobile.jpg" alt="The same homepage on a phone" width="300">
+</p>
+
+The same page adapts to phones and tablets: groups reflow into fewer columns and each
+section can be hidden per device.
+
+### Visual editor
+
+![The three-panel editor with a shortcut selected](docs/screenshots/editor.jpg)
+
+Drag components from the library on the left onto the live canvas, select anything to edit it
+in the properties panel on the right, and switch between desktop, tablet and mobile previews.
+Changes save automatically.
+
+### Publishing
+
+![The publish dialog with the public link](docs/screenshots/publish-dialog.jpg)
+
+One click publishes the draft as a new version and gives you the public link, with
+instructions for setting it as your browser homepage.
+
+### Dashboard and templates
+
+![The homepage dashboard](docs/screenshots/dashboard.jpg)
+
+![The template gallery](docs/screenshots/templates.jpg)
+
+Manage several homepages (drafts, published, archived), pick which one appears at your
+`/u/{username}` address, or start from a ready-made template.
+
 ## Features
 
 - **Visual editor.** Three panels (component library, live canvas, properties). Drag and drop
